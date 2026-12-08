@@ -120,20 +120,10 @@ export default function App() {
   const [typing, setTyping] = useState<string | null>(null);
   const [fresh, setFresh] = useState<number>(-1); // index of newest message (animate only it)
   const [toast, setToast] = useState("");
-  const [clock, setClock] = useState("15:43");
 
   const bodyRef = useRef<HTMLDivElement>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout>>();
 
-  useEffect(() => {
-    const t = () => {
-      const n = new Date();
-      setClock(`${String(n.getHours()).padStart(2, "0")}:${String(n.getMinutes()).padStart(2, "0")}`);
-    };
-    t();
-    const id = setInterval(t, 10000);
-    return () => clearInterval(id);
-  }, []);
 
   // hydrate persisted state, register SW, read notif permission
   useEffect(() => {
@@ -331,10 +321,6 @@ export default function App() {
   return (
     <div id="phone">
       <div className="bk-grip" onPointerDown={pressStart} onPointerUp={pressEnd} onPointerLeave={pressEnd} onPointerCancel={pressEnd} />
-      <div className="statusbar">
-        <span>{clock}</span>
-        <span className="right"><span className="sb-ico">●●●●</span><span className="sb-ico">📶</span><span className="sb-ico">🔋</span></span>
-      </div>
 
       {/* CHATS */}
       <section className={scr("chats")}>
